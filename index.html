@@ -8,7 +8,7 @@
     body{font-family:sans-serif;margin:0;padding:2rem;background:#111;color:#0f0}
     input,button{font-size:1rem;padding:.5rem}
     input{width:100%;max-width:480px}
-    button{margin-top:.5rem;cursor:pointer;background:#0f0;border:0;color:#000}
+    button{margin-top:.5rem;cursor:pointer;background:#0f0;border:0;color:#000;font-weight:700}
     #result{margin-top:1rem}
   </style>
 </head>
@@ -22,11 +22,13 @@
   <script>
     async function send() {
       const u = document.getElementById('url').value.trim();
-      if (!u) return alert('Coloque uma URL.');
+      if (!u.startsWith('http')) return alert('URL deve começar com http ou https');
       document.getElementById('result').textContent = 'Enviando...';
-      const ok = await fetch(`https://corsproxy.io/?https://www.google.com/search?q=site:${encodeURIComponent(u)}&igu=1`)
-                     .then(r => r.ok);
-      document.getElementById('result').textContent = ok ? '✅ URL entregue ao Google!' : '❌ Falha';
+      const res = await fetch(
+        `https://api.allorigins.win/raw?url=${encodeURIComponent('https://www.google.com/search?q=site:'+encodeURIComponent(u))}`,
+        {mode:'cors'}
+      );
+      document.getElementById('result').textContent = res.ok ? '✅ URL entregue ao Google!' : '❌ Falha';
     }
   </script>
 </body>
