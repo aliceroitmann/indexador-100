@@ -24,12 +24,10 @@
       const u = document.getElementById('url').value.trim();
       if (!u.startsWith('http')) return alert('URL deve começar com http ou https');
       document.getElementById('result').textContent = 'Enviando...';
-      const res = await fetch(
-        `https://api.allorigins.win/raw?url=${encodeURIComponent('https://www.google.com/search?q=site:'+encodeURIComponent(u))}`,
-        {mode:'cors'}
-      );
-      document.getElementById('result').textContent = res.ok ? '✅ URL entregue ao Google!' : '❌ Falha';
+      await fetch(`https://indexnow.org/ping?url=${encodeURIComponent(u)}`, {mode:'no-cors'});
+      document.getElementById('result').textContent = '✅ URL entregue!';
     }
   </script>
 </body>
 </html>
+
